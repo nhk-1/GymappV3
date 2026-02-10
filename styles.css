@@ -1,0 +1,36 @@
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.4rem; background: #0f172a; color: white; position: sticky; top: 0; }
+.topbar h1 { margin: 0; font-size: 1.2rem; }
+.topbar p { margin: .2rem 0 0; color: #bfdbfe; font-size: .9rem; }
+.layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; padding: 1rem; max-width: 1400px; margin: 0 auto; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: 0 3px 18px #0206170d; }
+.stack { display: grid; gap: .7rem; }
+.grid2, .grid4 { display: grid; gap: .6rem; }
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select { border: 1px solid var(--border); border-radius: 10px; padding: .65rem .75rem; background: white; }
+button { background: var(--primary); color: white; border: none; border-radius: 10px; padding: .6rem .8rem; cursor: pointer; font-weight: 600; }
+button.ghost { background: transparent; color: var(--primary); border: 1px solid #bfdbfe; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: .8rem; }
+.list { margin: .2rem 0 0; padding-left: 1rem; }
+.hint, .muted { color: var(--muted); font-size: .85rem; margin: 0; }
+.exercise-box { border: 1px dashed #cbd5e1; border-radius: 12px; padding: .7rem; }
+.session-row { border-top: 1px solid var(--border); padding-top: .6rem; margin-top: .6rem; }
+.session-row:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.hidden { display: none !important; }
+@media (max-width: 760px) {
+  .grid2, .grid4 { grid-template-columns: 1fr 1fr; }
+}

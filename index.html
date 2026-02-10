@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Gym Progress — Suivi musculation</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Gym Progress</h1>
+        <p>Suivi des entraînements & progression</p>
+      </div>
+      <button id="installBtn" class="ghost hidden">Installer l'app</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="authPanel">
+        <h2>Compte</h2>
+        <div id="authState" class="card"></div>
+        <form id="authForm" class="stack">
+          <label>Email <input type="email" id="email" required /></label>
+          <label>Mot de passe <input type="password" id="password" required minlength="6" /></label>
+          <div class="actions">
+            <button type="submit">Se connecter</button>
+            <button type="button" id="signupBtn" class="ghost">Créer un compte</button>
+            <button type="button" id="logoutBtn" class="ghost hidden">Se déconnecter</button>
+          </div>
+          <p class="hint">Connexion Supabase optionnelle. Sans connexion, les données restent sur ce téléphone.</p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Templates de séance</h2>
+        <form id="templateForm" class="stack">
+          <label>Nom de la séance <input id="templateName" placeholder="Push, Pull, Legs..." required /></label>
+          <label>Description <textarea id="templateDescription" rows="2" placeholder="Objectif, rythme, focus..."></textarea></label>
+
+          <fieldset class="exercise-box">
+            <legend>Ajouter un exercice</legend>
+            <div class="grid2">
+              <label>Nom <input id="exerciseName" placeholder="Développé couché" /></label>
+              <label>Catégorie
+                <select id="exerciseCategory">
+                  <option>Pectoraux</option><option>Dos</option><option>Épaules</option>
+                  <option>Biceps</option><option>Triceps</option><option>Jambes</option><option>Core</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid4">
+              <label>Séries <input type="number" id="exerciseSets" min="1" value="4" /></label>
+              <label>Répétitions <input type="number" id="exerciseReps" min="1" value="10" /></label>
+              <label>Poids cible (kg) <input type="number" id="exerciseWeight" min="0" step="0.5" value="20" /></label>
+              <label>Repos (sec) <input type="number" id="exerciseRest" min="15" step="15" value="90" /></label>
+            </div>
+            <button id="addExerciseBtn" type="button" class="ghost">Ajouter l'exercice</button>
+            <ul id="exercisePreview" class="list"></ul>
+          </fieldset>
+
+          <button type="submit">Enregistrer le template</button>
+        </form>
+
+        <div id="templatesList" class="stack"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Suivi de séance</h2>
+        <p class="hint">Lance une séance à partir d'un template. Tu peux ajuster le poids réel et suivre les repos.</p>
+        <div id="sessionContainer" class="stack"></div>
+      </section>
+    </main>
+
+    <template id="sessionTemplate">
+      <article class="card">
+        <h3></h3>
+        <p class="muted"></p>
+        <div class="exerciseRuns"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
